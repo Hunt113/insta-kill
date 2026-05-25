@@ -2,13 +2,16 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 8080;
 
+// This fixes the "output too large" error on cron-job.org
 app.get('/', (req, res) => {
-    res.send('Bot is online and healthy!');
+    res.set('Content-Type', 'text/plain'); 
+    res.send('OK'); 
 });
 
 app.listen(PORT, () => {
     console.log(`Web server is listening on port ${PORT}`);
 });
+
 const { Client, GatewayIntentBits, EmbedBuilder, ActivityType } = require('discord.js');
 
 // Create a new client instance with necessary intents
